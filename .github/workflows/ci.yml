@@ -9,25 +9,60 @@ permissions:
   contents: read
 
 jobs:
-  validate-repository:
-    name: Validate Repository Baseline
+  quality:
+    name: Lint, Test, Build
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Validate required baseline files
-        run: |
-          set -eu
-          test -f README.md
-          test -f .editorconfig
-          test -f .gitattributes
-          test -f .gitignore
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
 
-      - name: Ensure no trailing whitespace in text files
-        run: |
-          set -eu
-          if git grep -nI -E '[[:blank:]]$' -- . ':(exclude)*.md'; then
-            echo "Trailing whitespace found in non-Markdown text files."
-            exit 1
-          fi
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Test
+        run: npm test
+
+      - name: Build
+        run: npm run build
+
+      - name: Format check
+        run: npm run format
+
+  dependency-audit:
+    name: Dependency Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run npm audit
+        run: npm audit --audit-level=high
+
+  dependency-review:
+    name: Dependency Review
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - name: Dependency Review
+        uses: actions/dependency-review-action@v4
