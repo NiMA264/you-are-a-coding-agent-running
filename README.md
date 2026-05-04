@@ -53,39 +53,65 @@ pnpm --filter @nima/api build
 pnpm --filter @nima/api start
 ```
 
-## Deployment
+## Deployment Platforms
 
-### Vercel (`apps/web`)
+### GitHub connection (both platforms)
 
-- Create project from this GitHub repository.
-- Set root directory to `apps/web`.
-- Install command: `pnpm install --frozen-lockfile`
-- Build command: `pnpm --filter @nima/web build`
-- Output directory: `dist`
+1. Push branch and merge to `main` first.
+2. In Vercel and Railway, create a new project/service from GitHub.
+3. Select this repository.
+4. Keep automatic deploys enabled for `main`.
+5. Enable preview deployments for pull requests/branches.
+
+### Vercel setup (`apps/web`)
+
+Repository config:
+
+- Root Directory: `apps/web`
+- Install Command: `pnpm install --frozen-lockfile`
+- Build Command: `pnpm --filter @nima/web build`
+- Output Directory: `dist`
+
+In-repo config:
+
+- [apps/web/vercel.json](C:/Users/49159/Documents/Codex/2026-05-04/you-are-a-coding-agent-running/apps/web/vercel.json)
+  - `version: 2`
+  - `outputDirectory: dist`
+  - clean URL behavior enabled
 
 Environment variables:
 
-- `WEB_PORT` (optional for local/start behavior; default is `3000`)
+- No production secret is required for the current static placeholder.
+- Optional local variable: `WEB_PORT` (default `3000`) for `start` behavior.
 
-Preview behavior:
+Production vs preview:
 
-- Each PR gets an isolated preview deployment in Vercel.
+- Production deployment comes from `main`.
+- Preview deployments are created per PR/branch automatically in Vercel.
 
-### Railway (`apps/api`)
+### Railway setup (`apps/api`)
 
-- Create service from this GitHub repository.
-- Set root directory to `apps/api`.
-- Start command: `pnpm --filter @nima/api start`
-- Build command: `pnpm --filter @nima/api build`
+Repository config:
+
+- Root Directory: `apps/api`
+- Build Command: `pnpm --filter @nima/api build`
+- Start Command: `pnpm --filter @nima/api start`
+
+In-repo config:
+
+- [apps/api/railway.json](C:/Users/49159/Documents/Codex/2026-05-04/you-are-a-coding-agent-running/apps/api/railway.json)
+  - Defines build/start commands
+  - No secrets included
 
 Environment variables:
 
-- `PORT` (Railway usually injects this automatically)
-- Any future app secrets should be set in Railway variables, never committed.
+- `PORT` is runtime-based and should be provided by Railway.
+- Do not commit secrets. Add future secrets only in Railway Variables.
 
-Preview behavior:
+Production vs preview:
 
-- Railway can create preview environments per branch/PR depending on project settings.
+- Production deployment should track `main`.
+- Preview deployments can be enabled per branch/PR in Railway project settings.
 
 ## Development
 
