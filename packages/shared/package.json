@@ -1,0 +1,16 @@
+{
+  "name": "@nima/shared",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "lint": "eslint .",
+    "test": "vitest run --config vitest.config.ts",
+    "format": "prettier --check \"{src,tests}/**/*.ts\" package.json tsconfig.json vitest.config.ts",
+    "format:write": "prettier --write \"{src,tests}/**/*.ts\" package.json tsconfig.json vitest.config.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  }
+}

@@ -1,3 +1,15 @@
+# Dependency directories
+node_modules/
+
+# Build artifacts
+dist/
+coverage/
+.turbo/
+
+# Env files
+.env
+.env.*
+
 # OS
 .DS_Store
 Thumbs.db
@@ -12,20 +24,7 @@ Desktop.ini
 # Logs
 *.log
 
-# Env files
-.env
-.env.*
+# Allow committed environment examples
+!.env.example
+!**/.env.example
 
-# Dependency directories
-node_modules/
-
-# Python
-__pycache__/
-*.py[cod]
-.venv/
-venv/
-
-# Build artifacts
-dist/
-build/
-coverage/
