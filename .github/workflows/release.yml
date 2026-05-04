@@ -5,6 +5,10 @@ on:
     branches:
       - main
 
+concurrency:
+  group: release
+  cancel-in-progress: true
+
 permissions:
   contents: write
   pull-requests: write
@@ -36,7 +40,7 @@ jobs:
         with:
           version: pnpm version
           publish: if [ -n "$NPM_TOKEN" ]; then pnpm release; else echo "NPM_TOKEN not set, skipping publish"; fi
-          commit: "chore: version packages"
+          commit: "Version Packages"
           title: "Version Packages"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -43,20 +43,26 @@ pnpm test
 
 ## Releases (Changesets)
 
-1. Create a changeset in feature branches:
+Automates versioning by opening a `Version Packages` PR based on changesets.
+
+Release flow:
+
+1. Create feature PR with a changeset:
 
 ```bash
 pnpm changeset
 ```
 
-2. Merge changesets to `main`.
-3. On push to `main`, GitHub Actions workflow `.github/workflows/release.yml` automatically opens or updates a `Version Packages` PR.
-4. Merging the `Version Packages` PR applies version bumps and changelog updates.
+2. Merge the feature PR into `main`.
+3. Release workflow opens or updates the `Version Packages` PR.
+4. Merge `Version Packages` PR to apply version bumps and changelog updates.
 
-Notes:
+Behavior notes:
 
-- Publishing to npm is not active unless `NPM_TOKEN` is configured in repository secrets.
-- Required scripts are available:
+- If no changesets are present, the workflow performs no versioning action.
+- Publishing to npm is inactive unless `NPM_TOKEN` is configured in repository secrets.
+
+Available scripts:
 
 ```bash
 pnpm changeset
