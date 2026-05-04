@@ -4,11 +4,13 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "dev": "node scripts/serve.mjs src",
+    "build": "node scripts/build.mjs",
+    "start": "node scripts/serve.mjs dist",
     "lint": "eslint .",
     "test": "vitest run --passWithNoTests",
-    "format": "prettier --check \"src/**/*.ts\" package.json tsconfig.json",
-    "format:write": "prettier --write \"src/**/*.ts\" package.json tsconfig.json",
+    "format": "prettier --check \"src/**/*.html\" \"scripts/**/*.mjs\" package.json tsconfig.json",
+    "format:write": "prettier --write \"src/**/*.html\" \"scripts/**/*.mjs\" package.json tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {

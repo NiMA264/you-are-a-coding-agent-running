@@ -4,8 +4,8 @@ Production-ready TypeScript/Node.js monorepo using pnpm workspaces, Turborepo, C
 
 ## Structure
 
-- `apps/web`: minimal web app placeholder
-- `apps/api`: minimal API app placeholder
+- `apps/web`: deployable static web placeholder
+- `apps/api`: deployable Node.js API (`GET /`, `GET /health`)
 - `packages/shared`: shared utilities and tests
 - `packages/config`: shared lint/format/TypeScript config assets
 - `packages/ui`: UI package placeholder
@@ -34,6 +34,58 @@ pnpm build
 pnpm lint
 pnpm test
 ```
+
+## Local app commands
+
+Web:
+
+```bash
+pnpm --filter @nima/web dev
+pnpm --filter @nima/web build
+pnpm --filter @nima/web start
+```
+
+API:
+
+```bash
+pnpm --filter @nima/api dev
+pnpm --filter @nima/api build
+pnpm --filter @nima/api start
+```
+
+## Deployment
+
+### Vercel (`apps/web`)
+
+- Create project from this GitHub repository.
+- Set root directory to `apps/web`.
+- Install command: `pnpm install --frozen-lockfile`
+- Build command: `pnpm --filter @nima/web build`
+- Output directory: `dist`
+
+Environment variables:
+
+- `WEB_PORT` (optional for local/start behavior; default is `3000`)
+
+Preview behavior:
+
+- Each PR gets an isolated preview deployment in Vercel.
+
+### Railway (`apps/api`)
+
+- Create service from this GitHub repository.
+- Set root directory to `apps/api`.
+- Start command: `pnpm --filter @nima/api start`
+- Build command: `pnpm --filter @nima/api build`
+
+Environment variables:
+
+- `PORT` (Railway usually injects this automatically)
+- Any future app secrets should be set in Railway variables, never committed.
+
+Preview behavior:
+
+- Railway can create preview environments per branch/PR depending on project settings.
 
 ## Development
 

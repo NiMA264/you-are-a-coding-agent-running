@@ -18,6 +18,10 @@
     "typecheck": {
       "dependsOn": ["^typecheck"],
       "outputs": []
+    },
+    "deploy:build": {
+      "dependsOn": ["build"],
+      "outputs": ["dist/**"]
     }
   }
 }

@@ -7,6 +7,14 @@ export const baseConfig = tseslint.config(
     ignores: ["**/dist/**", "**/node_modules/**", "**/coverage/**"]
   },
   js.configs.recommended,
+  {
+    files: ["**/*.{js,mjs,cjs}"],
+    languageOptions: {
+      globals: {
+        ...globals.node
+      }
+    }
+  },
   ...tseslint.configs.recommended,
   {
     files: ["**/*.ts"],
