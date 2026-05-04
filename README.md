@@ -1,53 +1,51 @@
-# NiMa CODE YZ
+# NiMa CODE YZ Monorepo
 
-Production-ready TypeScript/Node.js project baseline with linting, formatting, tests, CI, and repository governance templates.
+Production-ready TypeScript/Node.js monorepo using pnpm workspaces, Turborepo, Changesets, Vitest, ESLint, Prettier, and TypeScript.
+
+## Structure
+
+- `apps/web`: minimal web app placeholder
+- `apps/api`: minimal API app placeholder
+- `packages/shared`: shared utilities and tests
+- `packages/config`: shared lint/format/TypeScript config assets
+- `packages/ui`: UI package placeholder
 
 ## Setup
 
-1. Install Node.js 22+.
-2. Install dependencies.
-3. Run quality checks.
-
 ```bash
-npm ci
-npm run lint
-npm test
-npm run build
+corepack enable
+pnpm install
 ```
 
 ## Usage
 
-Use exported modules from `src/` and keep tests in `tests/`.
+```bash
+pnpm lint
+pnpm test
+pnpm build
+pnpm typecheck
+pnpm format
+```
 
-Example:
+Run all tasks through Turbo (already wired in scripts):
 
-```ts
-import { sum } from "./src/index.js";
-
-console.log(sum(2, 3));
+```bash
+pnpm build
+pnpm lint
+pnpm test
 ```
 
 ## Development
 
-Project structure:
-
-- `src/`: application source code
-- `tests/`: test suites
-- `.github/workflows/`: CI definitions
-- `.github/ISSUE_TEMPLATE/`: issue templates
-
-Common commands:
+- Add code to apps and packages as needed.
+- Use workspace dependencies via `workspace:*`.
+- Keep shared config in `packages/config`.
+- Use Changesets for versioning:
 
 ```bash
-npm run lint
-npm run format
-npm test
-npm run build
+pnpm changeset
+pnpm version-packages
 ```
-
-Security and dependency checks:
-
-- CI runs `npm audit --audit-level=high` on every push/PR.
 
 ## License
 

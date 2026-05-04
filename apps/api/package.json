@@ -1,0 +1,17 @@
+{
+  "name": "@nima/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "lint": "eslint .",
+    "test": "vitest run --passWithNoTests",
+    "format": "prettier --check \"src/**/*.ts\" package.json tsconfig.json",
+    "format:write": "prettier --write \"src/**/*.ts\" package.json tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@nima/shared": "workspace:*"
+  }
+}
