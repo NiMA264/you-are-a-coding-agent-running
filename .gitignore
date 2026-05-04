@@ -23,3 +23,8 @@ Desktop.ini
 
 # Logs
 *.log
+
+# Allow committed environment examples
+!.env.example
+!**/.env.example
+
