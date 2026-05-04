@@ -40,11 +40,28 @@ pnpm test
 - Add code to apps and packages as needed.
 - Use workspace dependencies via `workspace:*`.
 - Keep shared config in `packages/config`.
-- Use Changesets for versioning:
+
+## Releases (Changesets)
+
+1. Create a changeset in feature branches:
 
 ```bash
 pnpm changeset
-pnpm version-packages
+```
+
+2. Merge changesets to `main`.
+3. On push to `main`, GitHub Actions workflow `.github/workflows/release.yml` automatically opens or updates a `Version Packages` PR.
+4. Merging the `Version Packages` PR applies version bumps and changelog updates.
+
+Notes:
+
+- Publishing to npm is not active unless `NPM_TOKEN` is configured in repository secrets.
+- Required scripts are available:
+
+```bash
+pnpm changeset
+pnpm version
+pnpm release
 ```
 
 ## License
